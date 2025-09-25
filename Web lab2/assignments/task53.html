@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Form</title>
+</head>
+<body>
+<h1>Complex Form</h1>
+<form onsubmit="return validateForm()">
+<label>Date: <input type="date" id="date" required></label><br>
+<label>Age: <input type="number" id="age" min="18" max="99" required></label><br>
+<label>Favorite Color: <input type="color" id="color"></label><br>
+<button type="submit">Submit</button>
+</form>
+<script>
+function validateForm(){
+    let age = document.getElementById('age').value;
+    if(age<18){ alert("You must be 18 or older"); return false; }
+    return true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible Accordion</title>
+<style>
+    button { width:100%; text-align:left; padding:10px; }
+    .panel { display:none; padding:10px; background:#f1f1f1; }
+</style>
+</head>
+<body>
+<h1>FAQ</h1>
+<button aria-expanded="false" onclick="togglePanel(this)">Question 1</button>
+<div class="panel">Answer to question 1.</div>
+<button aria-expanded="false" onclick="togglePanel(this)">Question 2</button>
+<div class="panel">Answer to question 2.</div>
+
+<script>
+function togglePanel(btn){
+    var panel = btn.nextElementSibling;
+    var expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", !expanded);
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+</script>
+</body>
+</html> 

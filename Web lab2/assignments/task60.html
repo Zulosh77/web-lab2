@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag and Drop</title>
+<style>
+#drag { width:100px;height:100px;background:blue;color:white;text-align:center;line-height:100px;margin:20px; }
+#drop { width:200px;height:200px;border:2px dashed #333; margin:20px; }
+</style>
+</head>
+<body>
+<h1>Drag and Drop</h1>
+<div id="drag" draggable="true" aria-grabbed="false">Drag me</div>
+<div id="drop" aria-dropeffect="move">Drop here</div>
+<script>
+const drag = document.getElementById('drag');
+const drop = document.getElementById('drop');
+
+drag.addEventListener('dragstart', e=>{ drag.setAttribute('aria-grabbed','true'); });
+drag.addEventListener('dragend', e=>{ drag.setAttribute('aria-grabbed','false'); });
+drop.addEventListener('dragover', e=>{ e.preventDefault(); });
+drop.addEventListener('drop', e=>{ e.preventDefault(); drop.appendChild(drag); });
+</script>
+</body>
+</html>
